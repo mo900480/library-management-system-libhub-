@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrow - LibHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="borrow.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">LibHub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index/index.html">Home</a></li>
+        <li><a href="../catalog/catalog.html">Catalog</a></li>
+        <li><a href="borrow.html" class="active">Borrow</a></li>
+        <li><a href="../reservations/reservations.html">Reservations</a></li>
+        <li><a href="../member/member.html">Member</a></li>
+        <li><a href="../admin/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Borrow & Return</h1>
+    <div class="grid">
+      <div class="card">
+        <h2>New Borrow</h2>
+        <form id="borrowForm" onsubmit="handleBorrow(event)">
+          <label for="memberSelect">Select Member</label>
+          <select id="memberSelect" required></select>
+
+          <label for="bookSelect">Select Book</label>
+          <select id="bookSelect" required></select>
+
+          <label for="borrowDate">Borrow Date</label>
+          <input type="date" id="borrowDate" required>
+
+          <label for="dueDate">Due Date</label>
+          <input type="date" id="dueDate" readonly>
+
+          <label for="fineRate">Fine Rate (per day)</label>
+          <input type="number" id="fineRate" value="1" min="0" step="0.5">
+
+          <button class="btn-primary" type="submit">Create Loan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Summary</h2>
+        <div class="summary">
+          <div>Total Active Loans: <strong id="summaryActive">0</strong></div>
+          <div>Total Overdue: <strong id="summaryOverdue">0</strong></div>
+          <div>Total Fines Pending: <strong id="summaryFines">$0</strong></div>
+        </div>
+
+        <h3 style="margin-top:20px;">Active Loans</h3>
+        <div class="table-wrapper">
+          <table id="loansTable">
+            <thead>
+              <tr>
+                <th>Loan ID</th>
+                <th>Member</th>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 LibHub Library Management System.</p>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="borrow.js"></script>
+</body>
+</html>

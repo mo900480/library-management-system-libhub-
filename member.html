@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member - LibHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="member.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">LibHub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index/index.html">Home</a></li>
+        <li><a href="../catalog/catalog.html">Catalog</a></li>
+        <li><a href="../borrow/borrow.html">Borrow</a></li>
+        <li><a href="../reservations/reservations.html">Reservations</a></li>
+        <li><a href="member.html" class="active">Member</a></li>
+        <li><a href="../admin/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Auth Section (Login/Register) -->
+    <div id="authSection" class="auth-section">
+      <div class="auth-container">
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="loginTabBtn" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" id="registerTabBtn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form active">
+          <h2>Login to Your Account</h2>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn-primary full-width">Login</button>
+            <p class="form-note">Demo: Use any registered member's email (e.g., ahmed@example.com) with password "pass123"</p>
+          </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="auth-form">
+          <h2>Create New Account</h2>
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <input type="text" id="regName" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <input type="email" id="regEmail" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" required placeholder="Create password">
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number</label>
+              <input type="tel" id="regPhone" required placeholder="01001234567">
+            </div>
+            <div class="form-group">
+              <label for="regAffiliation">University / Affiliation</label>
+              <input type="text" id="regAffiliation" required placeholder="Cairo University">
+            </div>
+            <button type="submit" class="btn-primary full-width">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Section (After Login) -->
+    <div id="profileSection" class="profile-section" style="display: none;">
+      <div class="profile-header">
+        <h1>My Profile</h1>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Member Details -->
+        <div class="profile-card">
+          <h2>Member Information</h2>
+          <div class="info-group">
+            <label>Name</label>
+            <p id="profileName"></p>
+          </div>
+          <div class="info-group">
+            <label>Email</label>
+            <p id="profileEmail"></p>
+          </div>
+          <div class="info-group">
+            <label>Phone</label>
+            <p id="profilePhone"></p>
+          </div>
+          <div class="info-group">
+            <label>Affiliation</label>
+            <p id="profileAffiliation"></p>
+          </div>
+          <div class="info-group">
+            <label>Member Since</label>
+            <p id="profileJoinDate"></p>
+          </div>
+        </div>
+
+        <!-- Borrowed Books -->
+        <div class="profile-card">
+          <h2>Borrowed Books</h2>
+          <div id="borrowedBooksList" class="books-list">
+            <!-- Populated by JS -->
+          </div>
+          <p id="noBorrowedMsg" class="empty-msg">No borrowed books</p>
+        </div>
+
+        <!-- Reservations -->
+        <div class="profile-card">
+          <h2>My Reservations</h2>
+          <div id="reservationsList" class="reservations-list">
+            <!-- Populated by JS -->
+          </div>
+          <p id="noReservationsMsg" class="empty-msg">No active reservations</p>
+        </div>
+
+        <!-- Borrow History -->
+        <div class="profile-card full-width">
+          <h2>Borrow History</h2>
+          <div class="history-table">
+            <table id="historyTable">
+              <thead>
+                <tr>
+                  <th>Book Title</th>
+                  <th>Borrow Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <p id="noHistoryMsg" class="empty-msg">No borrow history</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 LibHub Library Management System. All rights reserved.</p>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="member.js"></script>
+</body>
+</html>

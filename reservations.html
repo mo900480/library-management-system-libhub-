@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations & Reports - LibHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reservations.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">LibHub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index/index.html">Home</a></li>
+        <li><a href="../catalog/catalog.html">Catalog</a></li>
+        <li><a href="../borrow/borrow.html">Borrow</a></li>
+        <li><a href="reservations.html" class="active">Reservations</a></li>
+        <li><a href="../member/member.html">Member</a></li>
+        <li><a href="../admin/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Reservations & Reports</h1>
+    <div class="grid">
+      <div class="card">
+        <h2>Make a Reservation</h2>
+        <form id="resForm" onsubmit="handleReserve(event)">
+          <label for="resMember">Member</label>
+          <select id="resMember"></select>
+
+          <label for="resBook">Book</label>
+          <select id="resBook"></select>
+
+          <label for="resDate">Reservation Date</label>
+          <input type="date" id="resDate" required>
+
+          <button class="btn-primary" type="submit">Reserve Book</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Pending Reservations</h2>
+        <div id="pendingList" class="list"></div>
+      </div>
+
+      <div class="card full-width">
+        <h2>Reports</h2>
+        <div class="report-controls">
+          <label>From</label>
+          <input type="date" id="reportFrom">
+          <label>To</label>
+          <input type="date" id="reportTo">
+          <button class="btn-primary" onclick="generateReports()">Generate</button>
+          <button class="btn-secondary" onclick="exportReportsCSV()">Export CSV</button>
+        </div>
+
+        <div id="reportsArea">
+          <h3>Top 10 Most Borrowed Books</h3>
+          <div id="topBorrowed" class="report-table"></div>
+
+          <h3 style="margin-top:20px">Active Member Activity</h3>
+          <div id="memberActivity" class="report-table"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 LibHub Library Management System.</p>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="reservations.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">LibHub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="../catalog/catalog.html">Catalog</a></li>
+        <li><a href="../borrow/borrow.html">Borrow</a></li>
+        <li><a href="../reservations/reservations.html">Reservations</a></li>
+        <li><a href="../member/member.html">Member</a></li>
+        <li><a href="../admin/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to LibHub</h1>
+      <p>Discover, borrow, and explore thousands of books. Manage your library journey seamlessly.</p>
+      <div class="hero-search">
+        <input type="text" id="heroSearch" placeholder="Search books by title or author..." class="search-input">
+        <button onclick="searchBooks()" class="btn-primary">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-number" id="totalBooksCount">20</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalMembersCount">4</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="borrowedTodayCount">2</div>
+        <div class="stat-label">Borrowed Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="activeReservationsCount">3</div>
+        <div class="stat-label">Active Reservations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Books Section -->
+  <section class="featured-section">
+    <h2>Featured Books</h2>
+    <div class="books-grid" id="featuredBooksGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Latest Additions Section -->
+  <section class="latest-section">
+    <h2>Latest Additions</h2>
+    <div class="latest-list" id="latestList">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>Ready to Start?</h2>
+    <p>Join our community and get access to our entire collection</p>
+    <div class="cta-buttons">
+      <a href="../member/member.html" class="btn-primary">Register Now</a>
+      <a href="../catalog/catalog.html" class="btn-secondary">Browse Catalog</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>LibHub</h3>
+        <p>Your trusted digital library management platform.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="../catalog/catalog.html">Catalog</a></li>
+          <li><a href="../member/member.html">Member</a></li>
+          <li><a href="../admin/admin.html">Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: info@libhub.com</p>
+        <p>Phone: +1 (555) 123-4567</p>
+        <p>Address: 123 Library Lane, Cairo, Egypt</p>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 LibHub Library Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

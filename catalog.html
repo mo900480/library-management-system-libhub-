@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog - LibHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">LibHub</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index/index.html">Home</a></li>
+        <li><a href="catalog.html" class="active">Catalog</a></li>
+        <li><a href="../borrow/borrow.html">Borrow</a></li>
+        <li><a href="../reservations/reservations.html">Reservations</a></li>
+        <li><a href="../member/member.html">Member</a></li>
+        <li><a href="../admin/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Book Catalog</h1>
+
+    <!-- Filters and Search -->
+    <div class="filters-section">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by title or author..." class="search-input">
+        <button onclick="applyFilters()" class="btn-primary">Search</button>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="categoryFilter" onchange="applyFilters()">
+            <option value="">All Categories</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Poetry">Poetry</option>
+            <option value="Classics">Classics</option>
+            <option value="Historical">Historical</option>
+            <option value="Graphic Novel">Graphic Novel</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Availability</label>
+          <select id="availabilityFilter" onchange="applyFilters()">
+            <option value="">All Books</option>
+            <option value="available">Available</option>
+            <option value="unavailable">Unavailable</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="sortFilter" onchange="applyFilters()">
+            <option value="title">Title A-Z</option>
+            <option value="author">Author A-Z</option>
+            <option value="most-borrowed">Most Borrowed</option>
+            <option value="newest">Newest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Info -->
+    <div class="results-info">
+      <p id="resultsText">Showing <span id="resultCount">20</span> books</p>
+    </div>
+
+    <!-- Books Grid -->
+    <div class="books-grid" id="booksGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Book Detail Modal -->
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeBookModal()">&times;</span>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalBookImage" src="" alt="Book cover">
+        </div>
+        <div class="modal-info">
+          <h2 id="modalBookTitle"></h2>
+          <p class="modal-author" id="modalBookAuthor"></p>
+          <p class="modal-year" id="modalBookYear"></p>
+          <div class="modal-availability">
+            <p>Availability: <strong id="modalAvailability"></strong></p>
+            <p>Total Copies: <strong id="modalTotal"></strong></p>
+          </div>
+          <p class="modal-description" id="modalBookDescription"></p>
+          <p class="modal-stats">Total Borrows: <span id="modalBorrowCount">0</span></p>
+          <div class="modal-actions">
+            <button onclick="borrowBook()" class="btn-primary">Borrow Book</button>
+            <button onclick="reserveBook()" class="btn-secondary">Reserve</button>
+            <button onclick="closeBookModal()" class="btn-secondary">Close</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-similar">
+        <h3>Similar Books</h3>
+        <div id="similarBooks" class="similar-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 LibHub Library Management System. All rights reserved.</p>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>

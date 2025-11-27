@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - LibHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">📚 <strong>LibHub Admin</strong></div>
+      <ul class="nav-links">
+        <li><a href="../index/index.html">Home</a></li>
+        <li><a href="../catalog/catalog.html">Catalog</a></li>
+        <li><a href="../member/member.html">Member</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="admin-header">
+      <h1>Admin Dashboard</h1>
+      <div class="admin-actions">
+        <button onclick="exportAllData()" class="btn-secondary">Export All CSV</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid">
+      <!-- KPIs populated by JS -->
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="members" onclick="showTab('members')">Members</button>
+      <button class="tab" data-tab="books" onclick="showTab('books')">Books</button>
+      <button class="tab" data-tab="loans" onclick="showTab('loans')">Loans</button>
+      <button class="tab" data-tab="reservations" onclick="showTab('reservations')">Reservations</button>
+      <button class="tab" data-tab="reports" onclick="showTab('reports')">Reports</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Members -->
+      <div id="members" class="tab-panel active">
+        <div class="panel-actions">
+          <input id="memberSearch" placeholder="Search members..." oninput="renderMembersTable()">
+          <button onclick="openAddMember()" class="btn-primary">Add Member</button>
+          <button onclick="exportMembersCSV()" class="btn-secondary">Export CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="membersTable"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Affiliation</th><th>Actions</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <!-- Books -->
+      <div id="books" class="tab-panel">
+        <div class="panel-actions">
+          <input id="bookSearch" placeholder="Search books..." oninput="renderBooksTable()">
+          <button onclick="openAddBook()" class="btn-primary">Add Book</button>
+          <button onclick="exportBooksCSV()" class="btn-secondary">Export CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="booksTable"><thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>Copies</th><th>Borrowed</th><th>Actions</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <!-- Loans -->
+      <div id="loans" class="tab-panel">
+        <div class="panel-actions">
+          <input id="loanSearch" placeholder="Search loans..." oninput="renderLoansTable()">
+          <button onclick="exportLoansCSV()" class="btn-secondary">Export CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="adminLoansTable"><thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Borrow</th><th>Due</th><th>Status</th><th>Fine</th><th>Actions</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <!-- Reservations -->
+      <div id="reservations" class="tab-panel">
+        <div class="panel-actions">
+          <input id="resSearch" placeholder="Search reservations..." oninput="renderReservationsTable()">
+          <button onclick="exportReservationsCSV()" class="btn-secondary">Export CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="adminResTable"><thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Reserve Date</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div id="reports" class="tab-panel">
+        <div class="report-block">
+          <h3>Top 10 Most Borrowed</h3>
+          <div id="adminTopBorrowed"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modals for add/edit -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 LibHub Admin.</p>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
